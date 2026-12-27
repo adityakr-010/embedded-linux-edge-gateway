@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gateway lab</title>
+<style>
+body{font:16px system-ui;background:#eef3f6;color:#142f42;margin:0}main{max-width:960px;margin:6vh auto;padding:20px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #becdd6;padding-bottom:20px}b{letter-spacing:1.2px;font-size:13px}h1{font-size:36px;letter-spacing:-1.4px;margin:38px 0 4px}p,small{color:#506678}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(315px,1fr));gap:18px;margin:30px 0}article{padding:23px;background:white;border:1px solid #d9e2e6;border-radius:12px}strong{font-size:32px;display:block;margin:24px 0 8px}mark{font-weight:600;color:#006558;background:#d7f7eb;padding:5px 10px;border-radius:6px}mark.old{color:#913e00;background:#ffe7c9}footer{font-size:14px}span{font-variant-numeric:tabular-nums}
+</style><main><header><b>EDGE / 01 &nbsp; • &nbsp; SIMULATION</b><span id="state">Connecting</span></header><h1>Gateway telemetry</h1><p>Four simulated inputs · MQTT over TLS · QoS 1</p><section></section><footer><span id="queue"></span>Local broker · One sample per second per input</footer></main>
+<script>
+async function update(){
+try{
+ const d=await(await fetch('/api')).json();
+ document.querySelector('#queue').textContent='SQLite pending · '+d.queue;
+ document.querySelector('#state').textContent='Monitor connected';
+ document.querySelector('section').innerHTML=Object.entries({tcp:'Modbus TCP',rtu:'Modbus RTU',can:'CAN',lora:'LoRa · point to point'}).map(([k,name])=>{
+ const r=d.samples[k],old=!r||Date.now()-r.ts_ms>3500;
+ return '<article><header>'+name+'<mark class="'+(old?'old':'')+'">'+(old?'Waiting':'Live')+'</mark></header>'+(r?'<strong>'+Number(r.power_W)+' W</strong><span>'+r.voltage_dV/10+' V &nbsp; · &nbsp; '+r.current_mA/1000+' A</span><p>Sequence '+Number(r.seq)+' · Delivery '+Number(r.delay_ms)+' ms</p>':'<p>No data yet</p>')+'</article>'}).join('')
+}catch{document.querySelector('#state').textContent='Offline';document.querySelectorAll('mark').forEach(x=>{x.className='old';x.textContent='Stale'})}}
+update();setInterval(update,800)
+</script></html>

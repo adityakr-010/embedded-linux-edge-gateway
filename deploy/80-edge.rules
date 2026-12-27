@@ -1,0 +1,2 @@
+KERNEL=="spidev0.0", GROUP="edge", MODE="0660"
+KERNEL=="ttyUSB0", GROUP="edge", MODE="0660"

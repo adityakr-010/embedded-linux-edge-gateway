@@ -1,0 +1,18 @@
+build/
+*.db*
+*.key
+*.pem
+__pycache__/
+
+# Local runtime artifacts
+*.ext4
+*.ext3
+*.csr
+*.srl
+*.log
+*.jsonl
+qemu-lab/certs*/
+qemu-lab/logs/
+qemu-lab/pids/
+qemu-lab/backup/
+qemu-lab/*broker-data/

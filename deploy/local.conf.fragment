@@ -1,0 +1,3 @@
+MACHINE = "raspberrypi4-64"
+INIT_MANAGER = "systemd"
+ENABLE_SPI_BUS = "1"

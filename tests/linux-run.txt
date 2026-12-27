@@ -1,0 +1,21 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/a564649755ba/edge/build
+[ 25%] Building CXX object CMakeFiles/meter.dir/simulator/meter.cpp.o
+[ 50%] Building CXX object CMakeFiles/gateway.dir/src/main.cpp.o
+[ 75%] Linking CXX executable meter
+[ 75%] Built target meter
+[100%] Linking CXX executable gateway
+[100%] Built target gateway
+"source":"tcp","ts_ms":1798097502705,"seq":3,"voltage_dV":2300,"current_mA":1000,"power_W":230
+"source":"tcp","ts_ms":1798097503710,"seq":4,"voltage_dV":2300,"current_mA":1000,"power_W":230
+C++ client and meter passed, including FC03, FC04 and three exception cases
+Four input paths received. Fault recovery passed.
+Broker rejected client without certificate
+Automatic broker recovery to fewer than 5 pending rows, ms 516
+Restart and replay, committed IDs received 54 of 54 elapsed ms 475
+Steady records 160 over 4 seconds, gateway receipt to subscriber p50/p95 ms 21.0 40
+CPU percent of one core 3.5 VmRSS:	    8584 kB
+PASS
+Dashboard http://127.0.0.1:8080  |  Ctrl+C to stop
+{'samples': {'tcp': {'id': 'bench-1', 'source': 'tcp', 'ts_ms': 1798097516640, 'seq': 1, 'voltage_dV': 2300, 'current_mA': 1001, 'power_W': 231, 'delay_ms': 95}, 'rtu': {'id': 'bench-2', 'source': 'rtu', 'ts_ms': 1798097516641, 'seq': 1, 'voltage_dV': 2300, 'current_mA': 1001, 'power_W': 231, 'delay_ms': 94}, 'can': {'id': 'bench-3', 'source': 'can', 'ts_ms': 1798097517608, 'seq': 2, 'voltage_dV': 2300, 'current_mA': 1002, 'power_W': 232, 'delay_ms': 23}, 'lora': {'id': 'bench-4', 'source': 'lora', 'ts_ms': 1798097517609, 'seq': 2, 'voltage_dV': 2300, 'current_mA': 1002, 'power_W': 232, 'delay_ms': 22}}, 'queue': 2}

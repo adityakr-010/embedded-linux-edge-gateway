@@ -1,0 +1,5 @@
+user edge
+topic write lab/data
+
+user monitor
+topic read lab/data

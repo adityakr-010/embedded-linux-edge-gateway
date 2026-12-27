@@ -1,0 +1,21 @@
+[Unit]
+Description=Edge telemetry gateway
+After=network.target
+ConditionPathExists=/etc/edge/edge.key
+
+[Service]
+Type=simple
+User=edge
+Group=edge
+StateDirectory=edge
+ExecStart=/usr/bin/gateway /etc/edge/gateway.conf
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
