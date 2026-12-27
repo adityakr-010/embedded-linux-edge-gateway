@@ -1,6 +1,6 @@
-# Industrial Multi-Protocol Embedded Linux Edge Gateway
+# Multi-Protocol Embedded Linux Edge Gateway
 
-C++17 industrial telemetry gateway targeting ARM64 embedded Linux, with a custom Yocto image, concurrent device acquisition, persistent SQLite outbox and mutually authenticated MQTT/TLS.
+A C++17 gateway running on a custom ARM64 Yocto Linux image. It polls Modbus TCP and Modbus RTU devices concurrently, stores readings in SQLite and publishes them over MQTT with mutual TLS.
 
 ## Highlights
 
@@ -18,8 +18,6 @@ All ARM64 performance figures are from QEMU with simulated devices, not physical
 flowchart TD
   TCP[Modbus TCP] --> W[Independent acquisition workers]
   RTU[Modbus RTU] --> W
-  CAN[SocketCAN] --> W
-  LORA[SX1276 point-to-point LoRa] --> W
   W --> N[Normalized telemetry]
   N --> DB[(SQLite persistent outbox)]
   DB --> P[MQTT QoS 1 publisher]
@@ -28,7 +26,7 @@ flowchart TD
   P -->|PUBACK: delete acknowledged row| DB
 ```
 
-The application supports read-only Modbus FC03/FC04, TCP frame validation, RTU CRC checking, SocketCAN and an SPI-connected SX1276. CAN and LoRa decoder paths are exercised by the host simulation; the ARM64 benchmark covers TCP and RTU only. The gateway uses independent input workers and a publisher worker. A sample is committed before publication and removed after PUBACK. QoS 1 can replay messages after a crash; the persistent site/row identifier supports deduplication.
+Each Modbus input has its own worker. Both support read-only function codes 03 and 04. The gateway validates TCP frames and checks the CRC of each RTU response. A separate publisher reads the oldest queued sample and deletes it only after the broker acknowledges it with PUBACK. A crash before deletion may lead to duplicate delivery. The deduplication key combines the site and row ID.
 
 ## Build and run the local simulator
 
@@ -95,13 +93,13 @@ The broker crash test recovered 114 buffered samples, with backlog clearance wit
 
 - `src/`, `include/`: gateway implementation
 - `meta-edge/`, `deploy/`: Yocto recipes and service configuration
-- `simulator/`, `nodes/`, `tests/`: local lab, ESP32 example and tests
+- `simulator/`, `tests/`: local lab and automated checks
 - `qemu-lab/`: original lab scripts and benchmark runner
 - `benchmarks/results/`: raw CSV logs, summaries and independent count cross-check
 - `benchmarks/plots/`: plots generated from recorded results
 
 ## Limitations and next steps
 
-Physical Raspberry Pi, RS-485, CAN and RF validation remain pending. The highest tested rate is not an absolute capacity limit. Multi-second latency outliers preclude hard real-time claims. The outbox has no configured storage ceiling; QoS 1 is not exactly-once delivery, and broker acknowledgment alone does not guarantee subscriber receipt. The QEMU harness retains environment-specific paths and requires a provisioned guest image. No private TLS keys or disk images are distributed. No open-source license has been selected yet.
+Physical testing on Raspberry Pi and RS-485 remains pending. The highest tested rate is not an absolute capacity limit. Multi-second latency outliers preclude hard real-time claims. The outbox has no configured storage ceiling; QoS 1 is not exactly-once delivery, and broker acknowledgment alone does not guarantee subscriber receipt. The QEMU harness retains environment-specific paths and requires a provisioned guest image. No private TLS keys or disk images are distributed. No open-source license has been selected yet.
 
 **Author:** Aditya Kumar
