@@ -1,9 +1,10 @@
 SUMMARY = "Four-input read-only edge telemetry service"
-LICENSE = "CLOSED"
+LICENSE = "MIT"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=1cffe33962694718e935dc37cfa2f0a2"
 inherit cmake systemd useradd
 DEPENDS = "sqlite3 mosquitto"
 FILESEXTRAPATHS:prepend := "${THISDIR}/../../../:"
-SRC_URI = "file://CMakeLists.txt file://src file://include file://deploy"
+SRC_URI = "file://LICENSE file://CMakeLists.txt file://src file://include file://deploy"
 S = "${WORKDIR}"
 EXTRA_OECMAKE = "-DBUILD_LAB=OFF"
 USERADD_PACKAGES = "${PN}"

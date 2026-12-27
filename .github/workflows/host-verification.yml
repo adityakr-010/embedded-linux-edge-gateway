@@ -1,0 +1,24 @@
+name: Host Verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake python3 openssl libsqlite3-dev libmosquitto-dev mosquitto mosquitto-clients
+      - name: Build and run protocol and recovery tests
+        run: bash run.sh test
+      - name: Check dashboard
+        run: python3 tests/web.py

@@ -1,5 +1,9 @@
 # Multi-Protocol Embedded Linux Edge Gateway
 
+[![Host Verification](https://github.com/adityakr-010/embedded-linux-edge-gateway/actions/workflows/host-verification.yml/badge.svg?branch=main)](https://github.com/adityakr-010/embedded-linux-edge-gateway/actions/workflows/host-verification.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Target: ARM64 Yocto Linux](https://img.shields.io/badge/Target-ARM64%20Yocto%20Linux-blue)](DEPLOYMENT.md)
+
 A C++17 gateway running on a custom ARM64 Yocto Linux image. It polls Modbus TCP and Modbus RTU devices concurrently, stores readings in SQLite and publishes them over MQTT with mutual TLS.
 
 ## Highlights
@@ -100,6 +104,10 @@ The broker crash test recovered 114 buffered samples, with backlog clearance wit
 
 ## Limitations and next steps
 
-Physical testing on Raspberry Pi and RS-485 remains pending. The highest tested rate is not an absolute capacity limit. Multi-second latency outliers preclude hard real-time claims. The outbox has no configured storage ceiling; QoS 1 is not exactly-once delivery, and broker acknowledgment alone does not guarantee subscriber receipt. The QEMU harness retains environment-specific paths and requires a provisioned guest image. No private TLS keys or disk images are distributed. No open-source license has been selected yet.
+Physical testing on Raspberry Pi and RS-485 remains pending. The highest tested rate is not an absolute capacity limit. Multi-second latency outliers preclude hard real-time claims. The outbox has no configured storage ceiling; QoS 1 is not exactly-once delivery, and broker acknowledgment alone does not guarantee subscriber receipt. The QEMU harness retains environment-specific paths and requires a provisioned guest image. No private TLS keys or disk images are distributed.
 
 **Author:** Aditya Kumar
+
+## License
+
+Released under the [MIT License](LICENSE).
