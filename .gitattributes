@@ -1,1 +1,6 @@
 /LICENSE text eol=lf
+
+# Exclude auxiliary simulation and benchmarking scripts from language statistics
+qemu-lab/**/*.py -linguist-detectable
+simulator/**/*.py -linguist-detectable
+tests/**/*.py -linguist-detectable
